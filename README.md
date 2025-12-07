@@ -1,4 +1,4 @@
-# Proyecto Veterinaria - Experiencia 2
+# Proyecto Veterinaria - Experiencia 3
 
 Este es un proyecto de Android nativo desarrollado en Kotlin que simula una aplicación para la gestión de citas en una clínica veterinaria. La aplicación demuestra una implementación moderna de la interfaz de usuario con Jetpack Compose y sigue una arquitectura limpia MVVM (Model-View-ViewModel).
 

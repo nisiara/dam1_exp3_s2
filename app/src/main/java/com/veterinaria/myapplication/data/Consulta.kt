@@ -1,11 +1,5 @@
 package com.veterinaria.myapplication.data
 
-
-
-/**
- * Modelo de Datos (Data Class) limpio para Consulta.
- * Se elimina la lógica de cálculo y presentación ('calcularTotalConsulta', 'resumenConsulta').
- */
 class Consulta(
 	val idConsulta: Int,
 	val tipo: TipoConsulta,

@@ -5,5 +5,4 @@ class Mascota(
 	var especie: String,
 	var edad: Int,
 	var peso: Double,
-	var tutor: Tutor
 ) {}

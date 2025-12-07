@@ -1,10 +1,9 @@
 package com.veterinaria.myapplication.data
 
 /*
- * Representa al Cliente de la farmacia.
- * Migrada de 'model/Cliente.kt'. Hereda de Usuario y contiene lógica de sobrecarga
- * y evaluación de igualdad.
- */
+Representa al Cliente de la farmacia. Hereda de Usuario y contiene lógica de sobrecarga
+y evaluación de igualdad.
+*/
 class Cliente(
 	nombre: String,
 	val telefono: String,
