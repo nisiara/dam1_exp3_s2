@@ -1,9 +1,8 @@
 package com.veterinaria.myapplication.data
 import com.veterinaria.myapplication.domain.annotations.Promocionable
 
-/*
-Modelo de Medicamento. Contiene anotaciones de promociones y sobrecarga de operadores.
-*/
+// Modelo de Medicamento. Contiene anotaciones de promociones y sobrecarga de operadores.
+
 @Promocionable(nombre = "10% Analgésico", tipo = "analgesico", descuento = 0.1)
 @Promocionable(nombre = "50% Vitamina", tipo = "vitamina", descuento = 0.5)
 open class Medicamento(

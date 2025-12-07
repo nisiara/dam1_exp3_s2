@@ -1,10 +1,9 @@
 package com.veterinaria.myapplication.domain.annotations
 import kotlin.annotation.AnnotationTarget
 /*
- * Anotación utilizada para marcar medicamentos que califican para promociones especiales.
- * Migrada de 'annotations/Promocionable.kt'.
- * Se usa @Repeatable para poder aplicar múltiples promociones al mismo medicamento.
- */
+Anotación para marcar medicamentos que califican para promociones especiales.
+Se usa @Repeatable para poder aplicar múltiples promociones al mismo medicamento.
+*/
 @Target(AnnotationTarget.CLASS) // Solo se aplica a clases (Medicamento)
 @Retention(AnnotationRetention.RUNTIME) // Necesaria para usar Reflection en tiempo de ejecución
 @Repeatable

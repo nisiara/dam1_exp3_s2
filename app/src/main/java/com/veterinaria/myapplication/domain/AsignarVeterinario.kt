@@ -1,5 +1,7 @@
 package com.veterinaria.myapplication.domain
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import com.veterinaria.myapplication.data.Veterinario
 import java.time.LocalDate
 import java.time.format.TextStyle
@@ -14,9 +16,10 @@ object AsignarVeterinario {
 	)
 	
 	/*
-	 * Asigna un veterinario basado en el día actual del sistema,
-	 * utilizando la lógica de revisión de Veterinarios de tu proyecto.
-	 */
+	Asigna un veterinario basado en el día actual del sistema,
+	utilizando la lógica de revisión de Veterinarios de tu proyecto.
+	*/
+	@RequiresApi(Build.VERSION_CODES.O)
 	fun asignarVeterinarioHoy(): String {
 		val hoy = LocalDate.now()
 		// Convierte el nombre del día a minúsculas y español para coincidir con la lista de turnos
@@ -33,9 +36,8 @@ object AsignarVeterinario {
 	// Horarios ocupados migrados de ConsultaService.kt para que la UI los pueda consultar
 	val horasOcupadas = listOf("10:00", "11:30", "15:00")
 	
-	/*
-	 * Verifica si una hora ya está ocupada.
-	 */
+	
+	//Verifica si una hora ya está ocupada.
 	fun esHoraOcupada(hora: String): Boolean {
 		return horasOcupadas.contains(hora)
 	}
