@@ -12,10 +12,9 @@ import com.veterinaria.myapplication.domain.ValidationUtils
 import com.veterinaria.myapplication.domain.annotations.Promocionable
 import java.time.LocalDate
 import kotlin.reflect.full.findAnnotations
-/**
- * ViewModel que gestiona el flujo de Farmacia (Cliente y Pedido).
- * Sigue el patrón MVVM y sobrevive al ciclo de vida.
- */
+
+//ViewModel que gestiona el flujo de Farmacia (Cliente y Pedido).
+
 class FarmaciaViewModel : ViewModel() {
 	
 	// --- DATOS INMUTABLES DEL DOMAIN ---

@@ -1,5 +1,7 @@
 package com.veterinaria.myapplication.presentation.viewmodel
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -20,38 +22,36 @@ import com.veterinaria.myapplication.domain.CalcularDosis
 import com.veterinaria.myapplication.domain.PlanificarVacuna
 
 
-/**
- * ViewModel para el flujo de la consulta veterinaria.
- *
- * RESPONSABILIDAD: Siguiendo el patrón MVVM (Model-View-ViewModel), esta clase no conoce la UI (la Vista),
- * pero expone el estado que la UI debe mostrar y los métodos para que la UI le notifique eventos (acciones del usuario).
- * Su principal responsabilidad es gestionar la lógica de negocio y el estado de la pantalla.
- *
- * CICLO DE VIDA: Al extender de `ViewModel`, Android se encarga de que esta clase sobreviva a cambios
- * de configuración (como rotar el teléfono), manteniendo todos los datos intactos sin necesidad de guardarlos y restaurarlos manualmente.
- */
+/*
+ViewModel para el flujo de la consulta veterinaria.
+
+RESPONSABILIDAD: Siguiendo el patrón MVVM (Model-View-ViewModel), esta clase no conoce la UI (la Vista),
+pero expone el estado que la UI debe mostrar y los métodos para que la UI le notifique eventos (acciones del usuario).
+Su principal responsabilidad es gestionar la lógica de negocio y el estado de la pantalla.
+
+*/
 class ConsultaViewModel : ViewModel() {
 
     private var nextConsultaId = 1 // Contador simple para el ID de la consulta
 
 	// --- ESTADO OBSERVABLE PARA LA UI ---
 
-	/**
-	 * Almacena el objeto `Tutor` final y validado. Es el "Model" que resulta de este flujo.
-	 * Es `null` inicialmente.
-	 * `private set` es crucial para seguir un patrón de Flujo de Datos Unidireccional (UDF).
-	 * Significa que la Vista (UI) puede leer (`get`) el valor de `tutor`, pero no puede modificarlo (`set`) directamente.
-	 * La modificación solo puede ocurrir DENTRO de este ViewModel.
-	 */
+	/*
+ 	Almacena el objeto `Tutor` final y validado. Es el "Model" que resulta de este flujo.
+ 	Es `null` inicialmente.
+ 	`private set` es crucial para seguir un patrón de Flujo de Datos Unidireccional (UDF).
+ 	Significa que la Vista (UI) puede leer (`get`) el valor de `tutor`, pero no puede modificarlo (`set`) directamente.
+ 	La modificación solo puede ocurrir DENTRO de este ViewModel.
+ 	*/
 	var tutor: Tutor? by mutableStateOf(null)
 		private set
 
-	/**
-	 * Almacena el texto que el usuario escribe en el campo "Nombre".
-	 * `by mutableStateOf("")` es un delegado de propiedad de Compose. Convierte una variable normal
-	 * en un objeto de estado (`MutableState`). Cuando su valor cambia, le notifica a Compose que
-	 * cualquier Composable que esté leyendo este estado debe ser "recompuesto" (redibujado en la pantalla).
-	 * `private set` fuerza a la UI a usar el método `onNombreChange` para actualizar el valor.
+	/*
+	 Almacena el texto que el usuario escribe en el campo "Nombre".
+	 'by mutableStateOf("")' es un delegado de propiedad de Compose. Convierte una variable normal
+	 en un objeto de estado (MutableState). Cuando su valor cambia, le notifica a Compose que
+	 cualquier Composable que esté leyendo este estado debe ser recompuesto.
+	 "private set" fuerza a la UI a usar el metodo "onNombreChange" para actualizar el valor.
 	 */
 
 	// ---------------------------------------------------------------------------------------------
@@ -59,38 +59,33 @@ class ConsultaViewModel : ViewModel() {
 	// ---------------------------------------------------------------------------------------------
 	var nombreInput by mutableStateOf("")
 		private set
-
-	/**
-	 * Almacena el texto que el usuario escribe en el campo "Teléfono".
-	 */
+	
+	//Almacena el texto que el usuario escribe en el campo "Teléfono".
 	var telefonoInput by mutableStateOf("")
 		private set
 
-	/**
-	 Almacena el texto que el usuario escribe en el campo "Email".
-	*/
+	
+	//Almacena el texto que el usuario escribe en el campo "Email".
 	var emailInput by mutableStateOf("")
 		private set
 
 	// --- ESTADO DE LOS ERRORES PARA LA UI ---
 
 	/*
-	 * Almacena el mensaje de error para el campo de teléfono. Si es `null`, no hay error.
-	 * La UI leerá este estado para decidir si debe mostrar un mensaje de error y pintar el campo en rojo.
-	 */
+	Almacena el mensaje de error para el campo de teléfono. Si es `null`, no hay error.
+	La UI leerá este estado para decidir si debe mostrar un mensaje de error y pintar el campo en rojo.
+	*/
 	var errorTelefono by mutableStateOf<String?>(null)
 		private set
-
-	/*
-	 * Almacena el mensaje de error para el campo de email. Si es `null`, no hay error.
-	 */
+	
+	// Almacena el mensaje de error para el campo de email. Si es `null`, no hay error.
 	var errorEmail by mutableStateOf<String?>(null)
 		private set
 
 	/*
-	 * Es una propiedad computada (`get()`). No almacena un valor, sino que lo calcula cada vez que se accede a ella.
-	 * Esto asegura que la validez del formulario siempre esté actualizada basándose en el estado más reciente
-	 * de los `inputs`. La UI usará este booleano para, por ejemplo, habilitar o deshabilitar el botón "Siguiente".
+	 Es una propiedad computada, get(). No almacena un valor, sino que lo calcula cada vez que se accede a ella.
+	 Esto asegura que la validez del formulario siempre esté actualizada basándose en el estado más reciente
+	 de los `inputs`. La UI usará este booleano para, por ejemplo, habilitar o deshabilitar el botón "Siguiente".
 	 */
 	val esTutorValido: Boolean
 		get() = validarTelefono(telefonoInput) &&
@@ -101,18 +96,18 @@ class ConsultaViewModel : ViewModel() {
 	// --- MANEJO DE EVENTOS (Notificados por la UI) ---
 
 	/*
-	 * Event handler. La UI llama a esta función cuando el usuario escribe en el campo de nombre.
-	 * Encapsula la lógica de cómo debe cambiar el estado `nombreInput`.
-	 * @param newValue El nuevo texto que proviene del `OutlinedTextField` del nombre.
-	 */
+	 Event handler. La UI llama a esta función cuando el usuario escribe en el campo de nombre.
+	 Encapsula la lógica de cómo debe cambiar el estado `nombreInput`.
+	 *@param newValue El nuevo texto que proviene del `OutlinedTextField` del nombre.
+	*/
 	fun onNombreChange(newValue: String) {
 		nombreInput = newValue
 	}
 
 	/*
-	 * Event handler para el campo de teléfono.
-	 * Contiene lógica de pre-validación (filtro) y validación reactiva.
-	 */
+	 Event handler para el campo de teléfono.
+	 Contiene lógica de pre-validación (filtro) y validación reactiva.
+	*/
 	fun onTelefonoChange(newValue: String) {
 		// Filtro: Solo se actualiza el estado si el nuevo valor son dígitos y no excede la longitud.
 		if (newValue.length <= 12 && newValue.all { it.isDigit() }) {
@@ -128,9 +123,9 @@ class ConsultaViewModel : ViewModel() {
 		}
 	}
 
-	/*
-	 * Event handler para el campo de email.
-	 */
+	
+	//Event handler para el campo de email.
+	
 	fun onEmailChange(newValue: String) {
 		emailInput = newValue.trim() // Lógica de negocio: quitar espacios al inicio y final.
 		// Validación reactiva para el correo.
@@ -144,10 +139,10 @@ class ConsultaViewModel : ViewModel() {
 	}
 
 	/*
-	 * Acción final que se ejecuta cuando la UI notifica que el usuario ha presionado el botón de confirmación.
-	 * Orquesta la lógica de negocio final antes de dar por terminado este paso del flujo.
-	 * @return `true` si la operación fue exitosa, lo que le indica a la UI que puede proceder (navegar).
-	 */
+	 Acción final que se ejecuta cuando la UI notifica que el usuario ha presionado el botón de confirmación.
+	 Orquesta la lógica de negocio final antes de dar por terminado este paso del flujo.
+	 @return `true` si la operación fue exitosa, lo que le indica a la UI que puede proceder (navegar).
+	*/
 	fun guardarTutor(): Boolean {
 		// Es una buena práctica volver a validar, aunque la UI debería haber prevenido la llamada con el botón deshabilitado.
 		if (esTutorValido) {
@@ -249,6 +244,7 @@ class ConsultaViewModel : ViewModel() {
 	/**
 	 * Acción final: Crea y almacena el objeto Mascota y ejecuta la lógica de cálculo.
 	 */
+	@RequiresApi(Build.VERSION_CODES.O)
 	fun guardarMascota(): Boolean {
 		if (esMascotaValida && tutor != null) {
 			val edad = edadInt!!
@@ -269,7 +265,7 @@ class ConsultaViewModel : ViewModel() {
 				especie = especieFinal,
 				edad = edad,
 				peso = peso,
-				tutor = tutor!!
+				//tutor = tutor!!
 			)
 			return true
 		}
@@ -298,6 +294,7 @@ class ConsultaViewModel : ViewModel() {
 		private set
 
 	// Inicializa el veterinario tan pronto como se entra a la pantalla de Consulta
+	@RequiresApi(Build.VERSION_CODES.O)
 	fun inicializarDatosConsulta() {
 		// Lógica de negocio: Asignar veterinario según el día de hoy
 		nombreVeterinarioAsignado = AsignarVeterinario.asignarVeterinarioHoy()
@@ -325,9 +322,9 @@ class ConsultaViewModel : ViewModel() {
 				errorHora == null
 
 
-	/**
-	 * Acción final: Crea y almacena el objeto Consulta y calcula el valor final.
-	 */
+	
+	//Crea y almacena el objeto Consulta y calcula el valor final.
+	@RequiresApi(Build.VERSION_CODES.O)
 	fun guardarConsulta(): Boolean {
 		// Asegurarse de que todos los objetos de datos previos existan y los inputs actuales sean válidos
 		if (tutor != null && mascota != null && esConsultaValida) {
@@ -351,10 +348,4 @@ class ConsultaViewModel : ViewModel() {
 		}
 		return false
 	}
-
-
-
-
-
-
 }
