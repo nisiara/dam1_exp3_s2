@@ -1,10 +1,10 @@
 # Proyecto Veterinaria - Experiencia 3
-
-Este es un proyecto de Android nativo desarrollado en Kotlin que simula una aplicación para la gestión de citas en una clínica veterinaria. La aplicación demuestra una implementación moderna de la interfaz de usuario con Jetpack Compose y sigue una arquitectura limpia MVVM (Model-View-ViewModel).
+Este es un proyecto de Android nativo desarrollado en Kotlin que simula una aplicación para la gestión de citas en una clínica veterinaria.
+La aplicación demuestra una implementación moderna de la interfaz de usuario con Jetpack Compose y sigue una arquitectura limpia MVVM (Model-View-ViewModel).
 
 ## Descripción del Proyecto
-
-La aplicación guía al usuario a través de un flujo de múltiples pasos para agendar una cita veterinaria, cubriendo desde el ingreso de los datos del dueño (Tutor) hasta los detalles de la mascota y el tipo de consulta. Adicionalmente, incluye un módulo de farmacia para la venta de medicamentos con descuentos.
+La aplicación guía al usuario a través de un flujo de múltiples pasos para agendar una cita veterinaria, cubriendo desde el ingreso de los datos del dueño (Tutor)
+hasta los detalles de la mascota y el tipo de consulta. Adicionalmente, incluye un módulo de farmacia para la venta de medicamentos con descuentos.
 
 El proyecto ha sido actualizado con características modernas de UI/UX para ofrecer una experiencia de usuario más fluida, atractiva y profesional.
 
@@ -18,6 +18,10 @@ El proyecto ha sido actualizado con características modernas de UI/UX para ofre
     3.  **Detalles de la Consulta:** Selección de tipo de consulta, asignación de veterinario y selección de hora.
     4.  **Resumen de la Cita:** Pantalla final que muestra un resumen completo y detallado, precedido por un indicador de carga.
 *   **Módulo de Farmacia:** Un flujo independiente para simular la compra de medicamentos, aplicando descuentos basados en la categoría del cliente.
+*   **Módulo de Configuración y Notificaciones:**
+    *   **`AjustesActivity`:** Nueva pantalla de configuración que permite interactuar con los ultimos *features* de la aplicación .
+    *   **`AjustesProvider`:** Un `ContentProvider` Que simula la petición GET de una lista de animales de dibujos animados (Los favoritos de la veterinaria 😆).
+    *   **`InventarioMonitorService`:** Un servicio en segundo plano (`Service`) que simula el monitoreo los niveles de inventario de la farmacia y enviando notificaciones a través del log de la aplicación.
 *   **Arquitectura MVVM:** Utiliza `ViewModel` para gestionar y persistir el estado de la UI, sobreviviendo a cambios de configuración.
 *   **Lógica de Negocio Aislada:** La capa de `domain` contiene toda la lógica de negocio, como el cálculo de costos, dosis, asignación de veterinarios y planificación de vacunas.
 *   **Funcionalidades Avanzadas de Kotlin:**
