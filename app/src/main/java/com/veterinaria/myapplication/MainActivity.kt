@@ -25,6 +25,12 @@ import com.veterinaria.myapplication.presentation.viewmodel.FarmaciaViewModel
 import com.veterinaria.myapplication.ui.theme.VeterinariaTheme
 import kotlinx.coroutines.launch
 
+// IMPORTACIONES REQUERIDAS PARA VISTA ACTIVITY
+import android.content.Context
+import android.content.Intent
+import androidx.compose.ui.platform.LocalContext
+import com.veterinaria.myapplication.presentation.ui.AjusteActivity
+
 class MainActivity : ComponentActivity() {
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -50,6 +56,7 @@ fun VeterinariaApp() {
 	
 	val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 	val scope = rememberCoroutineScope()
+	val context = LocalContext.current // <-- Obtener el contexto
 	
 	val onOpenDrawer: () -> Unit = {
 		scope.launch { drawerState.open() }
@@ -67,8 +74,19 @@ fun VeterinariaApp() {
 					scope.launch { drawerState.close() }
 				},
 				onNavigate = { route ->
-					navController.popBackStack(VeterinariaRoutes.BIENVENIDA, inclusive = false)
-					navController.navigate(route)
+//					navController.popBackStack(VeterinariaRoutes.BIENVENIDA, inclusive = false)
+//					navController.navigate(route)
+					if (route == VeterinariaRoutes.AJUSTES_ACTIVITY) {
+						scope.launch { drawerState.close() }
+						//Creación de Intent para abrir AjusteActivity
+						val intent = Intent(context, AjusteActivity::class.java)
+						//Se lanza el Activity
+						context.startActivity(intent)
+					}
+					else {
+						navController.popBackStack(VeterinariaRoutes.BIENVENIDA, inclusive = false)
+						navController.navigate(route)
+					}
 				}
 			)
 		}

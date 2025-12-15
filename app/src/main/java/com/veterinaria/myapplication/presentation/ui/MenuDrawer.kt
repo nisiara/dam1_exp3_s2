@@ -7,6 +7,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LocalPharmacy
 import androidx.compose.material.icons.filled.Pets
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -43,7 +44,9 @@ fun MenuDrawer(
 		// Opción: Ir al inicio del flujo de Consulta
 		DrawerItem(VeterinariaRoutes.TUTOR, Icons.Default.Pets, "Consulta Veterinaria"),
 		// Opción: Ir al inicio del flujo de Farmacia
-		DrawerItem(VeterinariaRoutes.CLIENTE, Icons.Default.LocalPharmacy, "Farmacia")
+		DrawerItem(VeterinariaRoutes.CLIENTE, Icons.Default.LocalPharmacy, "Farmacia"),
+		// Opción: Ir a Ajustes (Activity) <--- ¡Añadir esta línea!
+		DrawerItem(VeterinariaRoutes.AJUSTES_ACTIVITY, Icons.Default.Settings, "Ajustes")
 	)
 	
 	ModalDrawerSheet(

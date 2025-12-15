@@ -23,6 +23,7 @@ object VeterinariaRoutes {
 	const val CLIENTE = "cliente"
 	const val MEDICAMENTO = "medicamento"
 	const val RESUMEN_FARMACIA = "resumenFarmacia"
+	const val AJUSTES_ACTIVITY = "ajustesActivity"
 }
 
 @Composable
