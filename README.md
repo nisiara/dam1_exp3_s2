@@ -22,6 +22,7 @@ El proyecto ha sido actualizado con características modernas de UI/UX para ofre
     *   **`AjustesActivity`:** Nueva pantalla de configuración que permite interactuar con los ultimos *features* de la aplicación .
     *   **`AjustesProvider`:** Un `ContentProvider` Que simula la petición GET de una lista de animales de dibujos animados (Los favoritos de la veterinaria 😆).
     *   **`InventarioMonitorService`:** Un servicio en segundo plano (`Service`) que simula el monitoreo los niveles de inventario de la farmacia y enviando notificaciones a través del log de la aplicación.
+*   **Implicit Intent:** Uso de Implicit Intent para navegar a un link externo. (Abre el navegador del dispositivo) 
 *   **Arquitectura MVVM:** Utiliza `ViewModel` para gestionar y persistir el estado de la UI, sobreviviendo a cambios de configuración.
 *   **Lógica de Negocio Aislada:** La capa de `domain` contiene toda la lógica de negocio, como el cálculo de costos, dosis, asignación de veterinarios y planificación de vacunas.
 *   **Funcionalidades Avanzadas de Kotlin:**
